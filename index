@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora de Puntos por Rating</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
+    margin: 0;
+    padding: 20px;
+    color: #1e293b;
+  }
+  .container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+    animation: fadeIn 0.6s ease;
+  }
+  h1 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  p.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #334155;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+  }
+  .buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+  }
+  button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  button.calc {
+    background-color: #3b82f6;
+    color: white;
+  }
+  button.calc:hover {
+    background-color: #2563eb;
+  }
+  button.clear {
+    background-color: #e2e8f0;
+    color: #1e293b;
+  }
+  button.clear:hover {
+    background-color: #cbd5e1;
+  }
+  .result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    line-height: 1.5;
+  }
+  .highlight {
+    font-weight: bold;
+    color: #0f172a;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Calculadora de puntos en TMT</h1>
+  <p class="subtitle">Ingresá los ratings de los dos jugadores y obtené los puntos ganados y perdidos según la diferencia que haya entre ambos jugadores</p>
+  <label for="ratingA">Rating Jugador A:</label>
+  <input type="number" id="ratingA" placeholder="Ej: 1600" />
+
+  <label for="ratingB">Rating Jugador B:</label>
+  <input type="number" id="ratingB" placeholder="Ej: 1400" />
+
+  <div class="buttons">
+    <button class="calc" onclick="calcular()">Calcular</button>
+    <button class="clear" onclick="limpiar()">Limpiar</button>
+  </div>
+
+  <div id="resultado" class="result">Introducí los valores para ver el resultado.</div>
+</div>
+
+<script>
+function puntosMayor(d) {
+  if (d >= 750) return 1;
+  if (d >= 500) return 2;
+  if (d >= 400) return 3;
+  if (d >= 300) return 4;
+  if (d >= 200) return 5;
+  if (d >= 150) return 6;
+  if (d >= 100) return 7;
+  if (d >= 50) return 8;
+  if (d >= 25) return 9;
+  return 10;
+}
+function puntosMenor(d) {
+  if (d >= 750) return 28;
+  if (d >= 500) return 26;
+  if (d >= 400) return 24;
+  if (d >= 300) return 22;
+  if (d >= 200) return 20;
+  if (d >= 150) return 18;
+  if (d >= 100) return 16;
+  if (d >= 50) return 14;
+  if (d >= 25) return 12;
+  return 10;
+}
+
+function calcular() {
+  const ratingA = parseInt(document.getElementById('ratingA').value);
+  const ratingB = parseInt(document.getElementById('ratingB').value);
+
+  if (isNaN(ratingA) || isNaN(ratingB)) {
+    document.getElementById('resultado').textContent = 'Por favor, introducí ambos ratings.';
+    return;
+  }
+
+  const diff = Math.abs(ratingA - ratingB);
+  const mayor = ratingA >= ratingB ? 'Jugador A' : 'Jugador B';
+  const menor = ratingA < ratingB ? 'Jugador A' : 'Jugador B';
+
+  document.getElementById('resultado').innerHTML = `
+    <div><span class="highlight">Diferencia:</span> ${diff}</div>
+    <div>Si gana el de mayor rating (<span class="highlight">${mayor}</span>): <span class="highlight">${puntosMayor(diff)}</span> pts</div>
+    <div>Si gana el de menor rating (<span class="highlight">${menor}</span>): <span class="highlight">${puntosMenor(diff)}</span> pts</div>
+  `;
+}
+
+function limpiar() {
+  document.getElementById('ratingA').value = '';
+  document.getElementById('ratingB').value = '';
+  document.getElementById('resultado').textContent = 'Introducí los valores para ver el resultado.';
+}
+</script>
+</body>
+</html>
